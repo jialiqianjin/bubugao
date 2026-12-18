@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="jumpToDevSettings()">点这里尝试打开开发者选项</button>
+<script>
+function jumpToDevSettings() {
+  const os = 'android';
+  if (os !== 'android') {
+    alert("此功能仅在 Android 设备上可用");
+    return;
+  }
+  const intentQueue = [
+    "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end",
+    "intent:#Intent;component=com.transsion.engineermode/com.transsion.engineermode.EngineerMode;end",
+    "intent:#Intent;component=com.android.settings/com.android.settings.search.SearchActivity;end",
+    "intent:#Intent;component=com.iflytek.edu.launcher/com.iflytek.edu.launcher.settings.SettingsActivity;end",
+    "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;component=com.iflytek.edu.launcher/com.iflytek.edu.launcher.settings.DevelopmentSettings;end",
+    "intent:#Intent;action=miui.intent.action.DEVELOPER_SETTINGS;end",
+    "intent:#Intent;component=com.huawei.settings/com.huawei.settings.development.DevelopmentSettingsActivity;end",
+    "intent:#Intent;component=com.coloros.settings/com.coloros.settings.development.DevelopmentSettingsActivity;end",
+    "intent:#Intent;component=com.vivo.settings/com.vivo.settings.development.DevelopmentSettingsActivity;end",
+    "intent:#Intent;component=com.samsung.android.settings/com.samsung.android.settings.development.DevelopmentSettingsActivity;end",
+    "intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end",
+    "intent:#Intent;action=android.settings.SETTINGS;end"
+  ];
+  let i = 0;
+  function tryNext(){
+    if(i >= intentQueue.length){
+      alert("全部跳转失败，系统拦截了");
+      return;
+    }
+    location.href = intentQueue[i];
+    i++;
+    setTimeout(tryNext, 800);
+  }
+  tryNext();
+}
+</script>
+</body>
+</html>
